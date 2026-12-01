@@ -77,6 +77,29 @@ npx skills add Un1quer23/github-repo-publisher -g
 node skills/github-repo-publisher/scripts/collect-repo-facts.mjs --repo .
 ```
 
+输出示例（节选）：
+
+```json
+{
+  "git": {
+    "branch": "main",
+    "trackingReview": {
+      "localOnlyInstructionFiles": ["AGENTS.md"],
+      "possiblyMistakenlyTrackedInstructionFiles": [],
+      "possiblyForgottenPublicFiles": []
+    }
+  },
+  "manifestSummary": {},
+  "checks": {
+    "readmeChecks": [
+      { "file": "README.md", "lineCount": 108, "maxLineLength": 95, "brokenLinks": [] }
+    ],
+    "scriptDrift": { "checkedAgainstPackageJson": false, "unknownScripts": [] },
+    "safetyHints": { "trackedSensitiveFiles": [], "findings": [] }
+  }
+}
+```
+
 如果没有安装 Node.js，可使用 PowerShell 7 备用脚本采集基础事实与 Git 追踪状态：
 
 ```powershell

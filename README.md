@@ -83,6 +83,29 @@ repository:
 node skills/github-repo-publisher/scripts/collect-repo-facts.mjs --repo .
 ```
 
+Sample output (abridged):
+
+```json
+{
+  "git": {
+    "branch": "main",
+    "trackingReview": {
+      "localOnlyInstructionFiles": ["AGENTS.md"],
+      "possiblyMistakenlyTrackedInstructionFiles": [],
+      "possiblyForgottenPublicFiles": []
+    }
+  },
+  "manifestSummary": {},
+  "checks": {
+    "readmeChecks": [
+      { "file": "README.md", "lineCount": 108, "maxLineLength": 95, "brokenLinks": [] }
+    ],
+    "scriptDrift": { "checkedAgainstPackageJson": false, "unknownScripts": [] },
+    "safetyHints": { "trackedSensitiveFiles": [], "findings": [] }
+  }
+}
+```
+
 If Node.js is unavailable, use the PowerShell 7 fallback for basic repository
 facts and Git tracking review:
 
